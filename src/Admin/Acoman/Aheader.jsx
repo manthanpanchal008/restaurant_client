@@ -9,9 +9,9 @@ function Aheader() {
                 <div className="container-fluid nav-bar">
                     <div className="container">
                         <nav className="navbar navbar-light navbar-expand-lg py-4">
-                            <a href="index.html" className="navbar-brand">
+                            <NavLink to="/dash" className="navbar-brand">
                                 <h1 className="text-primary fw-bold mb-0">Dashboard</h1>
-                            </a>
+                            </NavLink>
                             <button className="navbar-toggler py-2 px-3" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
                                 <span className="fa fa-bars text-primary" />
                             </button>
@@ -19,7 +19,13 @@ function Aheader() {
                                 <div className="navbar-nav mx-auto">
                                     {/* <NavLink to="/" className="nav-item nav-link ">Home</NavLink> */}
                                     {/* <NavLink to="/about" className="nav-item nav-link">About</NavLink> */}
-                                    <NavLink to="/servicemange" className="nav-item nav-link">Services</NavLink>
+                                    <div className="nav-item dropdown">
+                                        <a href="#" className="nav-link dropdown-toggle" data-bs-toggle="dropdown">Services</a>
+                                        <div className="dropdown-menu bg-light">
+                                            <NavLink to="/servicemange" className="dropdown-item">Manage</NavLink>
+                                            <NavLink to="/serviceadd" className="dropdown-item">Add Form</NavLink>
+                                        </div>
+                                    </div>
                                     
                                      <div className="nav-item dropdown">
                                         <a href="#" className="nav-link dropdown-toggle" data-bs-toggle="dropdown">Events</a>
@@ -35,7 +41,20 @@ function Aheader() {
                                             <NavLink to="/menuadd" className="dropdown-item">Add Form</NavLink>
                                         </div>
                                     </div>
-                                    <NavLink to="/menusmange" className="nav-item nav-link">Menu</NavLink>
+                                    <div className="nav-item dropdown">
+                                        <a href="#" className="nav-link dropdown-toggle" data-bs-toggle="dropdown">Blog</a>
+                                        <div className="dropdown-menu bg-light">
+                                            <NavLink to="/blogmanage" className="dropdown-item">Manage</NavLink>
+                                            <NavLink to="/blogadd" className="dropdown-item">Add Form</NavLink>
+                                        </div>
+                                    </div>
+                                    <div className="nav-item dropdown">
+                                        <a href="#" className="nav-link dropdown-toggle" data-bs-toggle="dropdown">Team</a>
+                                        <div className="dropdown-menu bg-light">
+                                            <NavLink to="/teammanage" className="dropdown-item">Manage</NavLink>
+                                            <NavLink to="/teamadd" className="dropdown-item">Add Form</NavLink>
+                                        </div>
+                                    </div>
                                     <div className="nav-item dropdown">
                                         <a href="#" className="nav-link dropdown-toggle" data-bs-toggle="dropdown">Pages</a>
                                         <div className="dropdown-menu bg-light">

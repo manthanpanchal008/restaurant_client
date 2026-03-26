@@ -1,23 +1,21 @@
 import { useEffect, useState } from "react";
 
-const useFetch = (apiFunc, params) => {
+const useFetch = (apiFunc, param = null) => {
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
-  
-  const fetchData = async () => {
-    try {
-      if (!apiFunc) return;
-      setLoading(true);
-      setError(null);
-      const res = params
-        ? await apiFunc(params)
-        : await apiFunc();
 
-      setData(res?.data?.data || []);
+  const fetchData = async () => {
+    if (!apiFunc) return;
+
+    try {
+      setLoading(true);
+
+      const res = param ? await apiFunc(param) : await apiFunc();
+
+      setData(res.data.data);
     } catch (err) {
-      setError("Error while fetching data");
-      console.log(err);
+      setError(err);
     } finally {
       setLoading(false);
     }
@@ -25,9 +23,9 @@ const useFetch = (apiFunc, params) => {
 
   useEffect(() => {
     fetchData();
-  }, [params]);
+  }, [apiFunc, param]);
 
-  return { data, loading, error, refetch: fetchData };
+  return { data, loading, error, fetchData }; // ✅ IMPORTANT
 };
 
 export default useFetch;

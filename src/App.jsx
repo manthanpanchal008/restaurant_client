@@ -19,6 +19,11 @@ import Register from './Webiste/Pages/Register'
 import Login from './Webiste/Pages/Login'
 import EventAdd from './Admin/Apages/EventAdd'
 import Menuadd from './Admin/Apages/Menuadd'
+import ServicesAdd from './Admin/Apages/ServicesAdd'
+import BlogAdd from './Admin/Apages/BlogAdd'
+import BlogManage from './Admin/Apages/BlogManage'
+import TeamAdd from './Admin/Apages/TeamAdd'
+import TeamManage from './Admin/Apages/TeamManage'
 
 
 function App() {
@@ -52,6 +57,12 @@ function App() {
             <Route path='/eventadd' element={<EventAdd />} />
             <Route path='/menumanage' element={<MenuManage />} />
             <Route path='/menuadd' element={<Menuadd />} />
+            <Route path="/serviceadd" element={<ServicesAdd />} />
+            <Route path="/blogadd" element={<BlogAdd />} />
+            <Route path="/blogmanage" element={<BlogManage />} />
+            <Route path="/teamadd" element={<TeamAdd />} />
+<Route path="/teammanage" element={<TeamManage />} />
+            
         </Routes>
       </div>
     </BrowserRouter>

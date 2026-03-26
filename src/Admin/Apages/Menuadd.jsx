@@ -1,12 +1,12 @@
 import React, { useState } from "react";
 import Aheader from "../Acoman/Aheader";
 import Aheros from "../Acoman/Aheros";
-import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import useMutation from "../hooks/useMutation";
-
+import { addMenu } from "../services/api";
 function Menuadd() {
-  const {mutate} = useMutation()
+
+  const {mutate,loading} = useMutation()
   const navigate = useNavigate();
 
   const [form, setForm] = useState({
@@ -18,7 +18,6 @@ function Menuadd() {
   });
 
   const [preview, setPreview] = useState(null);
-  const [loading, setLoading] = useState(false);
 
   const handleChange = (e) => {
     if (e.target.name === "image") {
@@ -33,6 +32,7 @@ function Menuadd() {
     }
   };
 
+
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -42,8 +42,6 @@ function Menuadd() {
     }
 
     try {
-      setLoading(true);
-
       const formData = new FormData();
       formData.append("name", form.name);
       formData.append("price", form.price);
@@ -51,20 +49,16 @@ function Menuadd() {
       formData.append("desc", form.desc);
       formData.append("image", form.image);
 
-      await axios.post(
-        "https://returent-backend.onrender.com/api/menu",
-        formData
-      );
+      console.log(formData)
+      await mutate(() => addMenu(formData));
 
       alert("Menu Item Added ✅");
-
       navigate("/menumanage");
     } catch (error) {
-      console.log(error);
-    } finally {
-      setLoading(false);
+      console.log("Error:", error);
     }
   };
+
 
   return (
     <div>
@@ -108,10 +102,10 @@ function Menuadd() {
                   className="form-select mb-3"
                 >
                   <option value="">Select Category</option>
-                  <option value="Starter">Starter</option>
-                  <option value="Main Course">Main Course</option>
-                  <option value="Drinks">Drinks</option>
-                  <option value="Dessert">Dessert</option>
+                  <option value="STARTER">Starter</option>
+                  <option value="MAIN">Main Course</option>
+                  <option value="DRINKS">Drinks</option>
+                  <option value="DESSERT">Dessert</option>
                 </select>
 
                 {/* Description */}
